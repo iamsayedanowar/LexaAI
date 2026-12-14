@@ -3,7 +3,20 @@ import { Client, Account, Avatars, Databases } from "appwrite";
 
 const client = new Client();
 
-client.setProject(import.meta.env.VITE_APPWRITE_PROJECT_ID).setEndpoint(import.meta.env.VITE_APPWRITE_ENDPOINT);
+const projectId = import.meta.env.VITE_APPWRITE_PROJECT_ID;
+const endpoint = import.meta.env.VITE_APPWRITE_ENDPOINT;
+
+if (projectId) {
+    client.setProject(projectId);
+} else {
+    console.error('Missing VITE_APPWRITE_PROJECT_ID environment variable.');
+}
+
+if (endpoint) {
+    client.setEndpoint(endpoint);
+} else {
+    console.error('Missing VITE_APPWRITE_ENDPOINT environment variable.');
+}
 
 const account = new Account(client);
 const avatars = new Avatars(client);
