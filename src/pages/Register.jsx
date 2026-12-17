@@ -28,7 +28,7 @@ const Register = () => {
                 {/* Left Column: Register Form */}
                 <div className="flex flex-col justify-between p-6 sm:p-10 lg:p-12 max-w-lg w-full mx-auto">
                     {/* Header Logo */}
-                    <Link to="/" className="flex items-center gap-2.5">
+                    <Link to="/" className="flex items-center gap-2.5 sm:hidden">
                         <Logo size={26} />
                         <span className="font-semibold text-titleLarge tracking-tight text-light-onSurface dark:text-dark-onSurface leading-none">
                             LexaAI
@@ -82,7 +82,7 @@ const Register = () => {
                     </div>
 
                     {/* Footer */}
-                    <p className="text-bodySmall text-light-onSurfaceVariant/70 dark:text-dark-onSurfaceVariant/70">
+                    <p className="text-bodySmall text-center text-light-onSurfaceVariant/70 dark:text-dark-onSurfaceVariant/70 sm:hidden">
                         © 2026 LexaAI Inc. All rights reserved.
                     </p>
                 </div>
