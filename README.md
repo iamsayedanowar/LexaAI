@@ -125,7 +125,7 @@ VITE_APPWRITE_ENDPOINT="https://sgp.cloud.appwrite.io/v1"
 VITE_APPWRITE_DATABASE_ID="YOUR_APPWRITE_DATABASE_ID"
 VITE_APPWRITE_CONVERSATIONS_COLLECTION_ID="YOUR_APPWRITE_DATABASE_CONVERSATIONS_TABLE_ID"
 VITE_APPWRITE_CHATS_COLLECTION_ID="YOUR_APPWRITE_DATABASE_CHATS_TABLE_ID"
-VITE_OPENROUTER_API_KEY="YOUR_OPENROUTER_API_KEY"
+OPENROUTER_API_KEY="YOUR_OPENROUTER_API_KEY"
 ```
 
 | Variable | Description |
@@ -136,7 +136,7 @@ VITE_OPENROUTER_API_KEY="YOUR_OPENROUTER_API_KEY"
 | `VITE_APPWRITE_DATABASE_ID` | Database ID containing your collections |
 | `VITE_APPWRITE_CONVERSATIONS_COLLECTION_ID` | Collection ID for storing conversation metadata |
 | `VITE_APPWRITE_CHATS_COLLECTION_ID` | Collection ID for storing individual chat turns |
-| `VITE_OPENROUTER_API_KEY` | OpenRouter API Key (`sk-or-v1-...`) |
+| `OPENROUTER_API_KEY` | Server-only OpenRouter API Key (`sk-or-v1-...`) used by `/api/chat` |
 
 ### Run the Development Server
 
@@ -234,7 +234,7 @@ npm run preview
 1. Go to [openrouter.ai](https://openrouter.ai) and sign up or log in.
 2. Navigate to **Keys** ([openrouter.ai/keys](https://openrouter.ai/keys)).
 3. Click **Create Key**, assign a label (e.g., `LexaAI`), and copy your API key.
-4. Paste the key into your `.env` file as `VITE_OPENROUTER_API_KEY`.
+4. Paste the key into your `.env` file (and Vercel environment variables) as `OPENROUTER_API_KEY` (server-side only, not prefixed with `VITE_`).
 5. You can now chat using any of the free OpenRouter models—no paid balance or credit card is required!
 
 ---

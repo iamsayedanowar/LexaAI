@@ -183,21 +183,12 @@ export const callOpenRouterChat = async ({
 
     try {
         const validModel = getValidModelId(model);
-        const apiKey = import.meta.env?.VITE_OPENROUTER_API_KEY;
-        if (!apiKey) {
-            throw new Error('VITE_OPENROUTER_API_KEY is not defined in environment variables.');
-        }
 
-        const headers = {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`,
-            'HTTP-Referer': typeof window !== 'undefined' ? window.location?.origin : 'http://localhost:5173',
-            'X-Title': 'LexaAI'
-        };
-
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        const response = await fetch('/api/chat', {
             method: 'POST',
-            headers,
+            headers: {
+                'Content-Type': 'application/json'
+            },
             signal: activeSignal,
             body: JSON.stringify({
                 model: validModel,
