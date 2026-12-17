@@ -323,6 +323,80 @@
   .skeleton {
     @apply h-3.5 w-full bg-light-surfaceContainerHighest/70 dark:bg-dark-surfaceContainerHighest/70 my-2 rounded-md animate-pulse;
   }
+
+  /* Native Modal Dialog: scroll containment & top-layer transitions */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .demo-notice-dialog {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-notice-dialog {
+      transform: scale(0.95) translateY(6px);
+    }
+  }
+
+  .demo-notice-dialog[open]:not([data-closing]) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-notice-dialog[open]:not([data-closing]) {
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @starting-style {
+    .demo-notice-dialog[open]:not([data-closing]) {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .demo-notice-dialog[open]:not([data-closing]) {
+        transform: scale(0.95) translateY(6px);
+      }
+    }
+  }
+
+  .demo-notice-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .demo-notice-dialog[open]:not([data-closing])::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  @starting-style {
+    .demo-notice-dialog[open]:not([data-closing])::backdrop {
+      background-color: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-notice-dialog,
+    .demo-notice-dialog::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
 }
 
 @layer utilities {
